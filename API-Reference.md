@@ -222,7 +222,9 @@ pub struct Circle {
 
 ### 3D Projection
 
-- `project_persp(p, fov_y_rad, aspect)` - Perspective projection
+- `project_persp(p, fov_y_rad, aspect)` - Perspective projection for single point
+- `project_line_3d(a, b, fov_y_rad, aspect)` - Project 3D line with near-plane clipping
+- `rotate_point_y(p, angle)` - Rotate point around Y axis (for camera/tank turning)
 - `depth_intensity(distance, near, far)` - Depth-based intensity falloff
 
 ### Transforms

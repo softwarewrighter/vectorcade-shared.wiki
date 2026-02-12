@@ -125,7 +125,7 @@ General math helper functions.
 
 ### projection
 
-3D projection and angle utilities for 2.5D games.
+3D projection and angle utilities for 2.5D games like Battlezone and Tempest.
 
 ```mermaid
 flowchart LR
@@ -133,13 +133,19 @@ flowchart LR
     PROJ --> P2D[2D Point]
     PROJ --> NONE[None if behind camera]
 
-    DIST[Distance] --> DEPTH[depth_intensity]
-    DEPTH --> INT[Intensity 0-1]
+    L3D[3D Line] --> LPROJ[project_line_3d]
+    LPROJ --> L2D[2D Line]
+    LPROJ --> CLIP[Clipped if crossing near plane]
+
+    ROT[Point + Angle] --> ROTY[rotate_point_y]
+    ROTY --> ROTP[Rotated Point]
 ```
 
 | Function | Description |
 |----------|-------------|
 | `project_persp` | 3D to 2D perspective projection |
+| `project_line_3d` | Project 3D line with near-plane clipping |
+| `rotate_point_y` | Rotate point around Y axis (tank/camera turning) |
 | `depth_intensity` | Distance-based intensity falloff |
 | `normalize_angle` | Normalize to [-PI, PI) |
 | `angle_diff` | Shortest angular distance |
