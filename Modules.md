@@ -267,6 +267,32 @@ sequenceDiagram
 | `AudioOut` | Audio output trait (stub) |
 | `Assets` | Asset loading trait (stub) |
 
+### projectile
+
+Projectile systems for 2D and 3D shooter games.
+
+```mermaid
+flowchart TD
+    subgraph Projectile3D
+        P3D[Create] --> U3D[Update]
+        U3D --> |alive| U3D
+        U3D --> |max_dist exceeded| DEAD3D[Dead]
+        U3D --> HIT3D[hits_sphere]
+    end
+
+    subgraph Projectile2D
+        P2D[Create] --> U2D[Update]
+        U2D --> |alive| U2D
+        U2D --> |lifetime expired| DEAD2D[Dead]
+        U2D --> HIT2D[hits_circle]
+    end
+```
+
+| Type | Use Case | Movement | Despawn |
+|------|----------|----------|---------|
+| `Projectile3D` | Battlezone, Tempest | Direction + speed | Max distance |
+| `Projectile2D` | Asteroids | Velocity | Lifetime |
+
 ### input
 
 Input abstraction layer.

@@ -19,6 +19,7 @@ vectorcade-shared is the root of a multi-repo dependency graph for building vect
 - **Vector fonts** - `VectorFont` trait for stroke-based glyphs
 - **Collision detection** - AABB, circle, line intersection
 - **Math utilities** - Interpolation, screen wrapping, 3D projection
+- **Projectile systems** - 2D and 3D projectiles with collision
 - **Deterministic RNG** - `GameRng` trait for replay support
 
 ## Crate Overview

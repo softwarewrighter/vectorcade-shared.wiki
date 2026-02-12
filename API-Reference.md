@@ -234,6 +234,50 @@ pub struct Circle {
 - `scale2(s)` - 2D non-uniform scale matrix
 - `scale2_uniform(s)` - 2D uniform scale matrix
 
+## Projectiles
+
+### Projectile3D
+
+For first-person 3D shooter games (Battlezone, etc.):
+
+```rust
+pub struct Projectile3D {
+    pub pos: Vec3,
+    pub dir: Vec3,
+    pub speed: f32,
+    pub max_dist: f32,
+    pub traveled: f32,
+    pub alive: bool,
+}
+```
+
+**Methods:**
+- `new(origin, direction, speed, max_dist)` - Create projectile
+- `update(dt)` - Move projectile, mark dead if max distance exceeded
+- `hits_sphere(center, radius)` - Collision check against spherical hitbox
+
+### Projectile2D
+
+For top-down 2D shooter games (Asteroids, etc.):
+
+```rust
+pub struct Projectile2D {
+    pub pos: Vec2,
+    pub vel: Vec2,
+    pub alive: bool,
+    pub lifetime: f32,
+}
+```
+
+**Methods:**
+- `new(pos, vel, lifetime)` - Create projectile (lifetime=0 for no auto-despawn)
+- `update(dt)` - Move projectile, mark dead if lifetime expired
+- `hits_circle(center, radius)` - Collision check against circular hitbox
+
+### Helper Functions
+
+- `update_projectiles_3d(projectiles, dt)` - Update all and remove dead
+
 ## Fonts
 
 ### VectorFont Trait
